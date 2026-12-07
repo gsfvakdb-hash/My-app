@@ -1,0 +1,28 @@
+{
+  "name": "whatsapp-utility-backend",
+  "version": "1.0.0",
+  "description": "Node.js + Express + PostgreSQL + Baileys backend API for WhatsApp Utility (User & Admin Panel)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node initDb.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.16",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.2",
+    "pg": "^8.13.3",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4"
+  }
+}

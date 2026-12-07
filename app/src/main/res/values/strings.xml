@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">WhatsApp Utility</string>
+    <string name="app_tagline">Number Checker &amp; Console</string>
+    <string name="content_desc_app_logo">WhatsApp Utility Logo</string>
+    <string name="content_desc_back">Navigate back</string>
+    <string name="content_desc_home">Go to home</string>
+    <string name="content_desc_refresh">Refresh status</string>
+    <string name="content_desc_profile">Account profile</string>
+    <string name="content_desc_language">Switch language</string>
+    <string name="content_desc_server_settings">Configure backend server URL</string>
+    <string name="content_desc_help">Open how to use guide</string>
+    <string name="error_no_app_for_link">No app or browser available to open this link.</string>
+</resources>

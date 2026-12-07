@@ -1,0 +1,670 @@
+POWER SMS / WHATSAPP USER PANEL ANDROID APP
+Google AI Studio-র জন্য সম্পূর্ণ Build Prompt
+রেফারেন্স: আপলোড করা main.py ফাইল
+সংস্করণ: 1.0
+তারিখ: 07 December 2026
+
+============================================================
+১. AI STUDIO-তে কী করতে হবে
+============================================================
+
+আপনি একজন Senior Android Engineer, Backend Engineer, Database Architect এবং UI/UX Designer হিসেবে কাজ করবেন।
+
+আমি আপনাকে main.py নামে একটি Python Telegram bot-এর সোর্স ফাইল দিয়েছি। এই ফাইলটি মনোযোগ দিয়ে বিশ্লেষণ করুন। এই প্রজেক্টে শুধুমাত্র main.py-এর সাধারণ USER PANEL-এ যে ফিচারগুলো ব্যবহারকারী দেখতে ও ব্যবহার করতে পারে, সেগুলো দিয়েই একটি সম্পূর্ণ Native Android APK তৈরি করুন।
+
+গুরুত্বপূর্ণ:
+- Telegram bot-এর ADMIN PANEL, Admin Dashboard, Admin Management, Broadcast, Ban/Unban, User Search, Statistics, Premium Management-এর মতো প্রশাসনিক ফিচার Android অ্যাপে তৈরি করবেন না।
+- শুধু সাধারণ USER PANEL-এর ফিচার থাকবে।
+- main.py-এর UI, বোতামের নাম, কাজের ধাপ, ফলাফল দেখানোর ধরন এবং ব্যবহারকারীর অভিজ্ঞতাকে রেফারেন্স হিসেবে নিন।
+- কোনো বাটন শুধু দেখতে সুন্দর হবে কিন্তু কাজ করবে না—এমন করা যাবে না।
+- সব বাটন, ফর্ম, ফাইল আপলোড, ডাউনলোড, API এবং ডাটাবেস বাস্তবে কাজ করতে হবে।
+- কোড অসম্পূর্ণ রেখে থামবেন না। সম্পূর্ণ Android project, backend source, database migration, configuration, build instructions এবং APK build করার নির্দেশনা তৈরি করুন।
+- কোনো গোপন তথ্য, API key, Telegram token, WhatsApp session বা database password সোর্স কোডে লিখবেন না।
+- Google AI Studio-তে ফাইলটি Reference হিসেবে ব্যবহার করুন; main.py-কে সরাসরি Android source code হিসেবে কপি করবেন না। এটি Python Telegram bot, Android app নয়।
+
+============================================================
+২. অ্যাপের নাম ও উদ্দেশ্য
+============================================================
+
+প্রস্তাবিত App Name: WhatsApp Utility
+Package Name: com.example.whatsapputility
+অ্যাপের নাম এবং package name সহজে পরিবর্তনযোগ্য রাখবেন।
+
+উদ্দেশ্য:
+ব্যবহারকারী Android অ্যাপ থেকে নিজের অ্যাকাউন্টে প্রবেশ করবে, WhatsApp সংযোগের অবস্থা দেখবে, অনুমোদিত/সম্মতিপ্রাপ্ত নম্বরের তালিকা নিয়ে কাজ করবে, দৈনিক ব্যবহারসীমা দেখবে, নির্দেশিকা পড়বে এবং নির্ধারিত Number File channel খুলতে পারবে।
+
+অ্যাপটি Native Android APK হবে। ওয়েবসাইটকে WebView-তে মুড়িয়ে APK বানাবেন না।
+
+============================================================
+৩. Android প্রযুক্তি (Frontend)
+============================================================
+
+নিচের প্রযুক্তি ব্যবহার করুন:
+
+- Programming Language: Kotlin
+- UI: Jetpack Compose
+- Design: Material 3
+- Architecture: MVVM + Repository Pattern
+- Navigation: Navigation Compose
+- Networking: Retrofit + OkHttp
+- JSON: Kotlin Serialization অথবা Moshi
+- Local secure storage: Android Keystore-ভিত্তিক Encrypted DataStore
+- Background tasks: WorkManager (শুধু প্রয়োজনীয় কাজের জন্য)
+- File picker: Android Storage Access Framework
+- Minimum SDK: Android 8.0 (API 26)
+- Target SDK: Build করার সময় Google Play-এর বর্তমান প্রয়োজনীয় SDK অনুযায়ী
+- Gradle: Android Studio-র compatible stable Gradle ও Android Gradle Plugin
+- Build output: Debug এবং Release APK
+
+বাংলা ও English—দুই ভাষার UI রাখতে হবে। প্রথমবার বাংলা ডিফল্ট থাকবে। ব্যবহারকারীর ভাষা পছন্দ সার্ভারে সংরক্ষিত হবে, যাতে অন্য ডিভাইসে লগইন করলেও পছন্দটি পাওয়া যায়।
+
+============================================================
+৪. USER PANEL-এর মূল স্ক্রিন
+============================================================
+
+মূল Home Screen-এ ঠিক চারটি প্রধান অপশন রাখুন। এগুলো main.py-এর USER_KEYBOARD-এর চারটি বোতামের সমতুল্য:
+
+১) 🔗 Connect WhatsApp
+২) 📊 My Limit
+৩) 📖 How to Use
+৪) 📁 All Number File
+
+ডিজাইন:
+- পরিচ্ছন্ন, আধুনিক, professional Android UI।
+- চারটি অপশন সুন্দর Card/Button আকারে সাজানো থাকবে।
+- Connect WhatsApp বোতামটি সবুজ primary action হবে।
+- My Limit, How to Use এবং All Number File আলাদা পরিষ্কার card/button হবে।
+- উপরে অ্যাপের নাম, connection status এবং profile/account status দেখানো যাবে।
+- কোনো Admin menu বা Admin dashboard দেখাবেন না।
+- Android Back button সঠিকভাবে কাজ করবে।
+- Loading, Empty, Error, Offline এবং Success state তৈরি করুন।
+- বাংলা লেখা, Emoji এবং সংখ্যা সঠিকভাবে রেন্ডার হতে হবে।
+
+============================================================
+৫. ফিচার ১ — Connect WhatsApp
+============================================================
+
+main.py-তে Connect WhatsApp অপশন চাপলে ব্যবহারকারীকে দুটি connection method দেখানো হয়:
+- QR Code method
+- Phone Number / Pairing Code method
+
+Android অ্যাপে একই ধরনের পরিষ্কার UI দিন:
+- Connect WhatsApp স্ক্রিন
+- Connection status: Not Connected / Connecting / Connected / Disconnected / Error
+- QR method বেছে নেওয়ার UI
+- Phone number with country code ইনপুট UI
+- Pairing code দেখানোর UI (শুধু নির্বাচিত integration আইনসম্মতভাবে সমর্থন করলে)
+- Connection সফল/ব্যর্থ হলে স্পষ্ট বার্তা
+- Disconnect action
+- পুনরায় সংযোগের ব্যবস্থা
+- App বন্ধ করে আবার চালু করলেও backend-এ সংরক্ষিত connection status দেখাতে হবে।
+
+গুরুত্বপূর্ণ প্রযুক্তিগত ও নীতিগত সীমা:
+main.py-তে Baileys নামের unofficial WhatsApp Web library, QR pairing এবং phone pairing ব্যবহৃত হয়েছে। এটি WhatsApp-এর official Business Platform API নয়। Google AI Studio-কে এই unofficial পদ্ধতি গোপনে বা নিরাপত্তা-নিয়ম এড়িয়ে Android app-এ পুনরায় তৈরি করতে বলবেন না।
+
+Production implementation-এ WhatsApp-এর official এবং বর্তমানে অনুমোদিত integration ব্যবহার করুন। Official API-তে personal WhatsApp account-এর QR/pairing flow সমর্থিত না হলে UI-তে সেটি সম্ভব বলে মিথ্যা দেখাবেন না। সে ক্ষেত্রে:
+- সমর্থিত official connection method দেখান;
+- unsupported QR/pairing option disabled রাখুন অথবা পরিষ্কারভাবে জানান;
+- ব্যবহারকারীর নিজস্ব account/session credential সংগ্রহ বা সংরক্ষণ করবেন না, যদি integration-এর official নিয়মে তা অনুমোদিত না হয়;
+- কোনো WhatsApp session file, auth key বা pairing secret সাধারণ database table-এ plaintext হিসেবে রাখবেন না।
+
+একইভাবে, অনুমতি ছাড়া যেকোনো অজানা/তৃতীয় পক্ষের ফোন নম্বর bulk scan করে WhatsApp-এ নিবন্ধিত কি না তা বের করার feature তৈরি করবেন না। Number validation বা messaging workflow কেবল ব্যবহারকারীর নিজস্ব নম্বর, নিজের contact list, অথবা স্পষ্ট opt-in/সম্মতিপ্রাপ্ত নম্বরের জন্য হবে। Official API যে কাজ সমর্থন করে না, সেটি mock করে সফল দেখাবেন না।
+
+============================================================
+৬. ফিচার ২ — নম্বর ইনপুট ও অনুমোদিত Contact List
+============================================================
+
+main.py-এর ব্যবহারপ্রবাহে ব্যবহারকারী:
+- একটি নম্বর লিখে পাঠাতে পারে;
+- একাধিক নম্বর line-by-line দিতে পারে;
+- TXT অথবা XLSX ফাইল পাঠাতে পারে।
+
+Android অ্যাপে একই ধরনের input সুবিধা দিন, তবে কেবল ব্যবহারকারীর নিজের বা সম্মতিপ্রাপ্ত contacts-এর জন্য।
+
+Input:
+- Single phone number
+- Multiple phone numbers (প্রতি লাইনে একটি)
+- .txt file
+- .xlsx file
+
+Validation:
+- Country code-সহ international format সমর্থন করুন।
+- Space, dash, plus এবং bracket পরিষ্কার করে normalize করুন।
+- Duplicate নম্বর বাদ দিন।
+- Invalid নম্বর আলাদা করে দেখান।
+- ফাঁকা ফাইল হলে error দেখান।
+- অনুমোদিত দৈনিক সীমার বেশি হলে অতিরিক্ত কাজ শুরু করবেন না।
+- File size এবং maximum row limit backend configuration থেকে নিয়ন্ত্রণযোগ্য রাখুন।
+- ব্যবহারকারীর সম্মতি ছাড়া contact list অন্য ব্যবহারকারীর কাছে প্রকাশ করবেন না।
+
+কাজ চলার সময় progress UI:
+- Total
+- Processed
+- Successful
+- Failed
+- Remaining
+- Progress bar
+- Cancel button (কাজ বাতিল করা সম্ভব হলে)
+
+একজন ব্যবহারকারীর একাধিক job একসঙ্গে চালাবেন না। চলমান job থাকলে পরের batch queue-তে রাখুন এবং আগের job শেষ হলে পরেরটি শুরু করুন। Queue এবং job status backend/database-এ সংরক্ষণ করুন, যাতে app restart হলেও status হারিয়ে না যায়।
+
+সতর্কতা:
+এই অ্যাপের কোনো অংশে অনুমতি ছাড়া বড় পরিসরে ফোন নম্বর সংগ্রহ, যাচাই, enumeration বা ব্যক্তিগত তথ্য অনুমান করার ব্যবস্থা থাকবে না। নম্বরের মালিকের সম্মতি ও প্রযোজ্য WhatsApp policy মানতে হবে।
+
+============================================================
+৭. ফিচার ৩ — ফলাফল দেখানো ও Download
+============================================================
+
+main.py-এর ফলাফল UI-এর ধারণা অনুসারে:
+- Total processed
+- Success count
+- Failed count
+- Error count
+- কাজ শেষ হলে Final Summary
+- সর্বশেষ কাজের সময়
+- ফলাফলের তালিকা
+- Empty state: কোনো ফলাফল না থাকলে “No results yet” বার্তা
+
+ফলাফল কেবল ব্যবহারকারী নিজে দেখতে পারবে। অন্য ব্যবহারকারীর ফলাফল API দিয়ে পাওয়া যাবে না।
+
+Download:
+- TXT export
+- XLSX export (যদি Android implementation-এ বাস্তবভাবে সমর্থন করা যায়)
+- ফাইলের নাম timestamp-সহ হবে।
+- Android Storage Access Framework দিয়ে ব্যবহারকারী কোথায় save করবে তা বেছে নিতে পারবে।
+- ফাইল তৈরি না হলে success message দেখাবেন না।
+- Download-এ কেবল ঐ ব্যবহারকারীর অনুমোদিত job-এর তথ্য থাকবে।
+
+============================================================
+৮. ফিচার ৪ — My Limit
+============================================================
+
+main.py-এর My Limit অপশনে নিচের তথ্য দেখানো হয়:
+- Daily limit
+- আজ কতটি ব্যবহার হয়েছে
+- Remaining
+- Limit শেষ হয়েছে কি না
+- Premium user হলে Premium status এবং expiry date
+- Limit শেষ হলে admin/contact support-এ যোগাযোগের তথ্য
+
+Android স্ক্রিনে দেখান:
+- Today's Limit
+- Used Today
+- Remaining
+- Progress bar
+- Reset time
+- Premium status (যদি backend-এ ঐ ব্যবহারকারীর বৈধ premium entitlement থাকে)
+- Expiry date (Premium হলে)
+
+main.py-তে সাধারণ ব্যবহারকারীর default daily limit 100 হিসেবে উল্লেখ আছে। Backend configuration-এ default 100 রাখুন। তবে এটি server-side configurable হবে। Client থেকে limit পরিবর্তন করা যাবে না।
+
+Reset policy:
+- Timezone: Asia/Dhaka
+- প্রতিদিন রাত ১২টায় limit reset হবে।
+- একই সময়নীতি API এবং database calculation-এ ব্যবহার করতে হবে।
+- main.py-এর বাংলা ও English message-এ reset time নিয়ে অসামঞ্জস্য আছে; Android/backend-এ একটি নির্দিষ্ট policy (Asia/Dhaka midnight) ব্যবহার করুন।
+- ব্যবহারকারী ফোনের ঘড়ি পরিবর্তন করে limit bypass করতে পারবে না।
+- প্রতিটি operation-এর আগে backend limit যাচাই করবে।
+- Limit শেষ হলে কাজ বন্ধ করে My Limit screen-এ ফিরিয়ে দিন।
+
+Premium:
+- সাধারণ ব্যবহারকারী নিজের premium limit পরিবর্তন করতে পারবে না।
+- Backend-এ entitlement থাকলে শুধু status এবং expiry দেখাবে।
+- Premium না থাকলে সাধারণ account দেখাবে।
+- Admin-only premium management feature তৈরি করবেন না।
+
+============================================================
+৯. ফিচার ৫ — How to Use
+============================================================
+
+main.py-এর How to Use নির্দেশনার মূল বিষয়গুলো Android-এ বাংলায় এবং English-এ দেখান:
+
+Step 1: Connect
+- Connect WhatsApp স্ক্রিন খুলুন।
+- App যে official connection method সমর্থন করে সেটি অনুসরণ করুন।
+- Connection status Connected হলে পরবর্তী ধাপে যান।
+
+Step 2: Add permitted numbers
+- একটি নম্বর লিখুন অথবা একাধিক নম্বর line-by-line দিন।
+- Country code অন্তর্ভুক্ত করুন।
+- নিজের বা সম্মতিপ্রাপ্ত contact list ব্যবহার করুন।
+
+Step 3: Upload file
+- TXT অথবা XLSX ফাইল নির্বাচন করুন।
+- ফাইলে নম্বরগুলো country code-সহ রাখুন।
+- Upload-এর আগে duplicate এবং invalid number report দেখুন।
+
+Step 4: View result
+- Progress screen দেখুন।
+- কাজ শেষ হলে summary দেখুন।
+- অনুমোদিত ফলাফল TXT/XLSX হিসেবে save করুন।
+
+Step 5: Check limit
+- My Limit স্ক্রিনে daily usage ও remaining দেখুন।
+
+How to Use স্ক্রিনে Back button এবং Home button থাকবে।
+
+============================================================
+১০. ফিচার ৬ — All Number File
+============================================================
+
+main.py-তে এই বাটনটি Telegram channel link খোলে:
+https://t.me/SXNumberhub
+
+Android-এ All Number File বাটনে চাপলে:
+- উপরের channel link external Telegram app/browser-এ খুলুন।
+- Telegram app না থাকলে browser-এ খুলুন।
+- Link launch ব্যর্থ হলে error দেখান।
+- এটি একটি external link; অ্যাপের মধ্যে কৃত্রিমভাবে channel-এর কনটেন্ট দেখাবেন না।
+
+============================================================
+১১. Login, User Identity ও Security
+============================================================
+
+Android app-এর জন্য secure user authentication তৈরি করুন।
+- Email/password অথবা phone OTP—একটি বাস্তব authentication পদ্ধতি বেছে নিন।
+- Telegram user ID-কে Android login হিসেবে ধরে নেবেন না; main.py-এর Telegram user ID শুধু reference data।
+- Password কখনো plaintext-এ সংরক্ষণ করবেন না।
+- Access token ও refresh token নিরাপদে রাখুন।
+- API-তে HTTPS বাধ্যতামূলক।
+- প্রতিটি API request-এ user identity server-side verify করুন।
+- অন্য user-এর data access আটকাতে ownership check করুন।
+- Rate limiting, input validation এবং audit logging রাখুন।
+- Secrets কেবল Railway Environment Variables-এ থাকবে।
+- Production build-এ debug logging বন্ধ রাখুন।
+
+============================================================
+১২. Backend Architecture
+============================================================
+
+Android অ্যাপ সরাসরি PostgreSQL database-এ connect করবে না।
+
+সঠিক Architecture:
+
+Android APK (Kotlin + Jetpack Compose)
+        |
+        | HTTPS REST API
+        v
+Backend API (Python FastAPI)
+        |
+        +---- Railway PostgreSQL
+        |
+        +---- Approved WhatsApp integration adapter
+        |
+        +---- Secure file processing/storage
+
+Backend:
+- Python 3.12
+- FastAPI
+- Uvicorn
+- SQLAlchemy 2.x
+- Alembic migrations
+- PostgreSQL driver: psycopg 3.x
+- Pydantic 2.x
+- JWT/OAuth-compatible secure authentication
+- Password hashing: Argon2id
+- Background job processing: প্রয়োজন অনুযায়ী Railway-compatible worker/queue
+- File processing: openpyxl (XLSX), standard Python file handling (TXT)
+
+API server ও worker আলাদা Railway service হিসেবে চালানো যেতে পারে। একই DATABASE_URL reference ব্যবহার করবে।
+
+API endpoint প্রস্তাব:
+POST /api/v1/auth/register
+POST /api/v1/auth/login
+POST /api/v1/auth/refresh
+POST /api/v1/auth/logout
+GET  /api/v1/me
+GET  /api/v1/dashboard
+GET  /api/v1/whatsapp/status
+POST /api/v1/whatsapp/connect
+POST /api/v1/whatsapp/disconnect
+POST /api/v1/jobs
+GET  /api/v1/jobs/{job_id}
+POST /api/v1/jobs/{job_id}/cancel
+GET  /api/v1/jobs/{job_id}/results
+GET  /api/v1/jobs/{job_id}/export?format=txt
+GET  /api/v1/jobs/{job_id}/export?format=xlsx
+GET  /api/v1/limits/me
+GET  /api/v1/help
+GET  /api/v1/config/public
+
+প্রতিটি endpoint-এর request/response schema, validation, error codes এবং authentication লিখুন।
+প্রতিটি user-specific endpoint-এ authenticated user-এর ID backend token থেকে নিন; request body-তে পাঠানো user_id বিশ্বাস করবেন না।
+
+============================================================
+১৩. Railway Database — কী ব্যবহার করব
+============================================================
+
+Database Provider: Railway
+Database Engine: PostgreSQL
+Recommended Major Version: PostgreSQL 17
+Database/Service display name: whatsapp-utility-db
+Application database name: whatsapp_utility
+Schema: public
+
+কেন PostgreSQL:
+- User account, daily usage, jobs, results, entitlements এবং settings-এর relational data-এর জন্য উপযুক্ত।
+- Transaction এবং foreign key support আছে।
+- Railway-তে PostgreSQL-এর built-in database template রয়েছে।
+- Railway app service-এর সঙ্গে private network দিয়ে যুক্ত করা যায়।
+
+Version বিষয়ে:
+Railway-এর managed PostgreSQL template Railway নিজে provision করে এবং connection variables দেয়। Dashboard-এ যে major version provision করা হবে, সেটি deploy-এর সময় যাচাই করুন। যদি version selection পাওয়া যায়, PostgreSQL 17 নির্বাচন করুন। Version selection না থাকলে Railway managed default ব্যবহার করুন এবং migration compatibility নিশ্চিত করুন। Docker image বা marketplace template ব্যবহার করলে tag স্পষ্টভাবে pin করুন; production-এ postgres:latest ব্যবহার করবেন না।
+
+Railway-তে Database তৈরি:
+1. https://railway.com/ খুলুন এবং Login করুন।
+2. New Project তৈরি করুন।
+3. Project Canvas-এ + New চাপুন।
+4. Database নির্বাচন করুন।
+5. PostgreSQL নির্বাচন করুন।
+6. Database service-এর নাম whatsapp-utility-db দিন।
+7. Deploy সম্পন্ন হওয়া পর্যন্ত অপেক্ষা করুন।
+8. Database service-এর Variables tab-এ DATABASE_URL, PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE দেখতে পাবেন।
+9. App backend service-এর Variables tab-এ গিয়ে Add Reference Variable নির্বাচন করুন।
+10. PostgreSQL service-এর DATABASE_URL-কে backend service-এর DATABASE_URL হিসেবে reference করুন।
+11. একই Railway project-এর private network ব্যবহার করুন।
+12. Database-কে Public Networking-এ expose করবেন না, প্রয়োজন না হলে।
+13. Persistent storage ও backup configuration Railway dashboard-এ যাচাই করুন।
+
+গুরুত্বপূর্ণ:
+- DATABASE_URL-এর আসল password বা URL source code-এ লিখবেন না।
+- Google AI Studio prompt, GitHub repository, APK বা log-এ database password প্রকাশ করবেন না।
+- Android APK-তে DATABASE_URL কখনো রাখবেন না।
+- শুধু Backend service DATABASE_URL ব্যবহার করবে।
+- Railway-এর generated environment variable ব্যবহার করুন; নিজের মতো connection URL অনুমান করে hardcode করবেন না।
+- Database connection startup-এ retry করতে হবে।
+- Alembic migration deployment-এর সময় চালাতে হবে।
+
+Railway official docs:
+https://docs.railway.com/databases/postgresql
+https://docs.railway.com/databases/build-a-database-service
+https://docs.railway.com/databases
+
+============================================================
+১৪. Database Tables / Schema
+============================================================
+
+নিচের টেবিলগুলো SQLAlchemy model ও Alembic migration দিয়ে তৈরি করুন।
+
+A) users
+- id: UUID primary key
+- email: unique, nullable according to login method
+- phone_number: nullable, unique when present
+- password_hash: nullable for OTP-only accounts
+- display_name
+- preferred_language: bn/en
+- is_active
+- created_at
+- updated_at
+- last_login_at
+
+B) user_entitlements
+- id: UUID primary key
+- user_id: foreign key users.id
+- plan_name: free/premium
+- daily_limit
+- starts_at
+- expires_at
+- is_active
+- created_at
+
+C) daily_usage
+- id: UUID primary key
+- user_id: foreign key users.id
+- usage_date: DATE in Asia/Dhaka policy
+- used_count
+- created_at
+- updated_at
+- unique(user_id, usage_date)
+
+D) whatsapp_connections
+- id: UUID primary key
+- user_id: foreign key users.id
+- provider
+- connection_status
+- provider_reference (যদি নিরাপদে রাখা যায়)
+- connected_at
+- disconnected_at
+- last_error_code
+- secret credentials এখানে plaintext-এ রাখা যাবে না। Official provider-এর secure token handling policy অনুসরণ করুন।
+
+E) jobs
+- id: UUID primary key
+- user_id: foreign key users.id
+- job_status: queued/processing/completed/failed/cancelled
+- input_count
+- processed_count
+- success_count
+- failed_count
+- error_count
+- created_at
+- started_at
+- completed_at
+
+F) job_items
+- id: UUID primary key
+- job_id: foreign key jobs.id
+- phone_number_encrypted অথবা নিরাপদ প্রয়োজনীয় representation
+- processing_status
+- result_code
+- created_at
+- processed_at
+- Retention policy অনুযায়ী পুরোনো sensitive data delete করুন।
+
+G) user_preferences
+- id: UUID primary key
+- user_id: foreign key users.id
+- language
+- timezone
+- notification_preferences
+- updated_at
+
+H) audit_events
+- id: UUID primary key
+- user_id: nullable foreign key users.id
+- event_type
+- event_metadata (sensitive data ছাড়া)
+- created_at
+
+Database rules:
+- Foreign key এবং প্রয়োজনীয় index তৈরি করুন।
+- user_id, usage_date, job_id-তে index দিন।
+- daily_usage-এ unique constraint রাখুন।
+- সব timestamp UTC-তে store করুন; UI-তে Asia/Dhaka-তে দেখান।
+- SQL injection প্রতিরোধে ORM parameterization ব্যবহার করুন।
+- Sensitive phone number যত কম সম্ভব store করুন; প্রয়োজন হলে encryption ও retention policy দিন।
+- Database migration পুনরায় চালালেও data নষ্ট হবে না।
+- Startup-এ automatic destructive reset করবেন না।
+- Backup/restore process লিখুন।
+
+============================================================
+১৫. Environment Variables
+============================================================
+
+Backend Railway service-এ নিচের variables configure করুন:
+
+APP_ENV=production
+APP_NAME=WhatsApp Utility
+DATABASE_URL=${{whatsapp-utility-db.DATABASE_URL}}
+JWT_SECRET_KEY=<Railway-তে generate করা দীর্ঘ random secret>
+ACCESS_TOKEN_EXPIRE_MINUTES=15
+REFRESH_TOKEN_EXPIRE_DAYS=30
+DEFAULT_DAILY_LIMIT=100
+APP_TIMEZONE=Asia/Dhaka
+MAX_UPLOAD_SIZE_MB=10
+MAX_ITEMS_PER_JOB=1000
+CORS_ALLOWED_ORIGINS=<শুধু প্রয়োজনীয় origin>
+LOG_LEVEL=INFO
+
+এগুলো উদাহরণ। Railway-তে service name case-sensitive; প্রকৃত PostgreSQL service name অনুযায়ী reference variable নির্বাচন করুন। Railway UI-তে generated reference ব্যবহার করুন। Placeholder value 그대로 production-এ ব্যবহার করবেন না।
+
+কোনো JWT secret, password, API token বা provider credential AI prompt-এর মধ্যে বাস্তব value হিসেবে লিখবেন না।
+
+============================================================
+১৬. File Upload / Processing
+============================================================
+
+- TXT এবং XLSX file upload API-তে multipart/form-data ব্যবহার করুন।
+- File MIME type ও extension উভয় যাচাই করুন।
+- XLSX-এর সব worksheet scan করার প্রয়োজন হলে explicitভাবে করুন।
+- File size limit enforce করুন।
+- Duplicate input বাদ দিন।
+- Invalid rows report করুন।
+- Malicious file বা formula execute করবেন না।
+- File processing backend-এ হবে।
+- Temporary file secureভাবে delete করুন।
+- Export তৈরি হলে user ownership verify করুন।
+- বড় কাজ background worker-এ চালান।
+- Android-এ progress polling অথবা WebSocket/SSE ব্যবহার করতে পারেন; backend এবং app উভয় পাশে বাস্তব implementation দিন।
+
+============================================================
+১৭. Reliability এবং Performance
+============================================================
+
+- Network timeout ও retry policy রাখুন।
+- একই request পুনরায় এলে duplicate job যেন তৈরি না হয়; idempotency key ব্যবহার করুন।
+- এক user-এর job sequential queue-তে চলবে।
+- একাধিক user-এর job concurrency সীমাবদ্ধ ও configurable হবে।
+- Database connection pool configure করুন।
+- Railway restart/deploy-এর পর job status recover করতে হবে।
+- Worker crash হলে stuck job recovery logic থাকতে হবে।
+- API rate limiting থাকবে।
+- Error log-এ password, token, pairing code বা full phone list লিখবেন না।
+- App offline হলে cached limit/status-এর timestamp দেখান; stale data-কে live data হিসেবে দেখাবেন না।
+
+============================================================
+১৮. UI Screen List
+============================================================
+
+শুধু সাধারণ ব্যবহারকারীর জন্য নিচের screen তৈরি করুন:
+
+1. Splash Screen
+2. Login / Register
+3. Home / User Panel
+4. Connect WhatsApp
+5. QR / Supported Connection Method
+6. Phone Number Input (যদি provider support করে)
+7. Connection Status
+8. Number Input
+9. TXT/XLSX File Picker
+10. Job Progress
+11. Job Result Summary
+12. Result Details
+13. Export / Save File
+14. My Limit
+15. How to Use
+16. All Number File external link handling
+17. Language preference (BN/EN)
+18. Profile / Logout (শুধু প্রয়োজনীয় account controls)
+
+কোনো Admin Panel, Admin Login, Admin Management বা Broadcast screen তৈরি করবেন না।
+
+============================================================
+১৯. Testing Checklist
+============================================================
+
+প্রতিটি কাজ বাস্তবে পরীক্ষা করুন:
+
+- নতুন user register/login করতে পারে।
+- User নিজের data ছাড়া অন্য কারও data দেখতে পারে না।
+- Home screen-এ ঠিক চারটি মূল user feature আছে।
+- Connect screen-এর status সঠিকভাবে দেখায়।
+- Unsupported WhatsApp connection method-কে supported বলে দেখায় না।
+- Single number input validation কাজ করে।
+- Multiple line input validation কাজ করে।
+- TXT upload কাজ করে।
+- XLSX upload কাজ করে।
+- Duplicate বাদ যায়।
+- Invalid row report হয়।
+- দৈনিক limit server-side enforce হয়।
+- Asia/Dhaka midnight-এ usage reset হয়।
+- My Limit সঠিক used/remaining দেখায়।
+- Premium entitlement থাকলে status/expiry দেখায়।
+- How to Use বাংলা ও English-এ দেখা যায়।
+- All Number File link সঠিকভাবে খোলে।
+- Job progress এবং queue কাজ করে।
+- Export file তৈরি ও save হয়।
+- App বন্ধ/চালু করলে login এবং persisted data থাকে।
+- Railway database connection কাজ করে।
+- Backend restart হলে database data থাকে।
+- Migration সফল হয়।
+- APK release build সফল হয়।
+
+============================================================
+২০. Google AI Studio-র কাছে Final Deliverables
+============================================================
+
+আমাকে নিচের সম্পূর্ণ deliverables দিন:
+
+A. Android project:
+- settings.gradle.kts
+- build.gradle.kts
+- app/build.gradle.kts
+- AndroidManifest.xml
+- Kotlin source files
+- Compose UI screens
+- ViewModels
+- Repository
+- Retrofit API client
+- Secure token storage
+- File picker and export code
+- Navigation
+- Theme and strings (Bangla/English)
+
+B. Backend project:
+- requirements.txt অথবা pyproject.toml
+- app/main.py
+- app/api routes
+- app/models
+- app/schemas
+- app/services
+- app/repositories
+- app/security
+- database configuration
+- Alembic configuration এবং migrations
+- worker/queue code (প্রয়োজন অনুযায়ী)
+- Dockerfile
+- railway deployment configuration
+
+C. Documentation:
+- README.md
+- Railway setup step-by-step
+- PostgreSQL setup
+- Environment variable setup
+- Local development setup
+- Android Studio build instructions
+- APK generate instructions
+- API documentation
+- Database schema documentation
+- Testing checklist
+- Troubleshooting
+
+D. APK:
+- Debug APK build করার নির্দেশনা
+- Release APK build করার নির্দেশনা
+- Signing configuration-এর নির্দেশনা
+- Build output path
+
+কোনো ফাইলের content বাদ দেবেন না। “এখানে বাকি কোড লিখুন”, “TODO”, “implement later”, “placeholder function” দিয়ে অসম্পূর্ণ রাখবেন না। যদি কোনো provider credential বা external service access না থাকার কারণে কোনো integration বাস্তবে পরীক্ষা করা না যায়, সেটি স্পষ্টভাবে জানান; fake success দেখাবেন না।
+
+============================================================
+২১. কাজ করার নিয়ম
+============================================================
+
+প্রথমে main.py সম্পূর্ণ বিশ্লেষণ করুন এবং USER PANEL-এর ফিচারগুলো আলাদা করে তালিকাভুক্ত করুন। Admin-only feature বাদ দিন।
+
+এরপর:
+1. Architecture তৈরি করুন।
+2. Database schema ও migration তৈরি করুন।
+3. Backend API তৈরি করুন।
+4. Android UI তৈরি করুন।
+5. API integration করুন।
+6. Error handling এবং security যোগ করুন।
+7. Unit/integration tests লিখুন।
+8. Railway deployment files তৈরি করুন।
+9. Android APK build instructions দিন।
+
+একবারে অতিরিক্ত কোড লিখে context limit অতিক্রম করবেন না। একাধিক ধাপে কাজ করলে প্রতিটি ধাপের শেষে কোন কোন ফাইল সম্পূর্ণ হয়েছে এবং পরবর্তী ধাপে কোন ফাইল তৈরি হবে তা লিখুন। আগের তৈরি ফাইলের code অকারণে পরিবর্তন বা মুছে ফেলবেন না।
+
+সবচেয়ে গুরুত্বপূর্ণ:
+এই প্রজেক্টে শুধু main.py-এর সাধারণ USER PANEL-এর ফিচার থাকবে। Admin panel-এর কোনো feature থাকবে না। Android app হবে Native Kotlin app, backend হবে FastAPI, database হবে Railway PostgreSQL। Android app কখনো সরাসরি database-এ connect করবে না। বাস্তব WhatsApp integration অবশ্যই official policy ও ব্যবহারকারীর সম্মতি মেনে হবে।

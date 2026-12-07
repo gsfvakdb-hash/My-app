@@ -1,0 +1,6 @@
+{
+  "name": "WhatsApp Utility",
+  "description": "Native Android User Panel app for WhatsApp Utility with official integration workflow, permitted contact job queue, daily limit tracking (Asia/Dhaka midnight reset), bilingual Bangla/English UI, and FastAPI + Railway PostgreSQL backend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
